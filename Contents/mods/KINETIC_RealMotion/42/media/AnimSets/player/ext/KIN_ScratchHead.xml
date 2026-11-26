@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode x_extends="Kinetic_IdleBase.xml">
+	<m_Name>KIN_ScratchHead</m_Name>
+	<m_AnimName>Bob_EmoteWipeHead</m_AnimName>
+	<m_Conditions x_name="9db6e438-3b47-4a74-9e5c-2d41f02867e0">
+		<m_Value>KIN_ScratchHead</m_Value>
+	</m_Conditions>
+</animNode>

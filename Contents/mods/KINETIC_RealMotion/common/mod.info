@@ -1,0 +1,11 @@
+name=KJ KINETIC Real Motion
+id=KINETIC_RealMotion
+version=0.8.2
+versionMin=42.21
+author=King James
+description=Procedural motion for Build 42 in one mod: transition smoothing, upper-body lead on turns, lean, load posture, head that looks at threats, walk start/stop steps, idle camera-follow turn; idle director (fidgets, mocap idle, mood idles: shiver/yawn/hungry/wet, hands on knees after running, holding wounds); hand on nearby walls. Visual only. Requires ZombieBuddy 2.3.4 (Viewpoint recommended). Options > Mods > KINETIC Real Motion.
+require=\ZombieBuddy
+javaJarFile=media/java/KineticRealMotion.jar
+javaPkgName=kinetic
+zbVersionMin=2.3.4
+icon=icon.png

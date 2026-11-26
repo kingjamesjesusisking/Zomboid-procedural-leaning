@@ -1,0 +1,83 @@
+KINETIC Real Motion v0.8.0 (B42.21+)
+
+v0.8.0 - NPCS TAMBEM
+Sobreviventes NPC (de mods como o Storytelling, so single player) perto de voce (25 tiles) ganham a inclinacao, o tronco que vira antes, a postura de carga, a cabeca olhando zumbis e a mao na parede. O KINETIC nao depende de nenhum mod de NPC: qualquer personagem que nao seja um jogador local conta. Se algo falhar num NPC, so o suporte a NPC desliga; o seu movimento continua igual.
+
+v0.7.0 - MULTIPLAYER (FASE 1: SO VOCE VE O SEU MOVIMENTO)
+- Antes o mod desligava quase tudo em MP. Agora, em MP (servidor dedicado ou hospedando pelo menu),
+  funcionam: lean, lead/inercia, postura de carga, cabeca olhando, idles e reacoes (maos no joelho,
+  segurar ferida), mao na parede e passo de partida/parada.
+- Tudo isso so mexe no esqueleto do SEU personagem na SUA tela; nada vai pela rede. Os outros
+  jogadores veem voce com a animacao vanilla (e voce ve eles vanilla). Os idles usam o mesmo
+  caminho dos tiques de moodle do vanilla, que o jogo ja roda local em cada cliente.
+- Continuam SO single player: giro parado ("Turn in place") e a trava de torcao no giro de 180.
+  Eles mudam a direcao do corpo, que o jogo sincroniza com o servidor.
+- No servidor dedicado o mod nao faz nada (so precisa estar na lista de mods pros clientes baixarem).
+- O jar mudou: o ZombieBuddy vai pedir aprovacao de novo. Clique em permitir.
+
+v0.6.3 - OPCAO DE DESLIGAR O GIRO PARADO
+- Nova caixa em Opcoes > Mods > KINETIC Real Motion: "Turn in place" (ligada por padrao).
+  Desmarcada, o corpo parado nao gira mais sozinho atras da camera: so vira andando ou mirando,
+  como no vanilla. O resto do mod (lean, cabeca, idles...) continua igual.
+- So mudou Lua: o jar e o mesmo da 0.6.2, o ZombieBuddy NAO pede aprovacao de novo.
+
+v0.6.2 - TRONCO ACOMPANHA A CABECA
+- Quando a cabeca vira para um zumbi, o tronco gira um pouco junto (25% da virada, uns 17 graus
+  numa olhada de 70). As pernas e os pes ficam parados.
+- Caixa-preta: continua gravando na memoria, mas nao salva mais nenhum arquivo sozinha na versao
+  publica (Blackbox.autoSave = false). Nada aparece em Zomboid/KINETIC_logs.
+- Lembrete: a cabeca nao olha mirando (botao direito) nem em primeira pessoa, e um zumbi bem na
+  sua frente nao precisa de virada.
+- O jar mudou: o ZombieBuddy vai pedir aprovacao de novo. Clique em permitir.
+
+v0.6.1 - CONSERTOS DO GIRO PARADO E DO CANSACO
+- Cabeca dando "360" no giro parado: durante qualquer giro do proprio jogo (giro no lugar,
+  meia-volta, giro de 180) o esqueleto gira por dentro do modelo antes do angulo do corpo
+  acompanhar, entao a conta "o zumbi esta 70 graus a direita" ficava errada o giro inteiro
+  e a cabeca cruzava o corpo. Agora a cabeca volta ao centro durante o giro e so volta a
+  olhar 0,35 s depois, ja da nova direcao. A torcao do vanilla tambem e descontada.
+- Tronco bugando no giro: o peito levava junto 15% do giro da cabeca, e a postura de carga
+  inclinava num eixo fixo (no meio de um giro de 180 virava inclinacao de lado, no fim para
+  tras). Agora a inclinacao segue o quadril em tempo real.
+- Cansaco: bocejo / espreguicar / esfregar os olhos so com Sonolencia nivel 2+ ("Cansaco")
+  ou Esforco nivel 2+ ("Esforco Intenso"). Antes qualquer corridinha (nivel 1) disparava.
+  Maos no joelho depois de correr continua igual.
+- O jar mudou: o ZombieBuddy vai pedir aprovacao de novo. Clique em permitir.
+
+v0.6.0 - CABECA QUE OLHA, PASSO DE PARTIDA/PARADA, IDLES DE ESTADO
+- Cabeca que olha: a cabeca (e um pouco do peito) vira para o zumbi que mais importa
+  (perto, vindo em voce, na frente), ou para um animal quando esta tudo calmo. Reage com
+  um pequeno atraso, nao fica pulando entre dois alvos e olha para baixo para um zumbi
+  rastejando perto. Ate 70 graus parado, 55 andando, 30 correndo. Desliga mirando,
+  atacando, em acao e em primeira pessoa. Zumbi fingindo de morto nao e olhado.
+- Passo de partida e de parada ao andar: o jogo tem esses clipes (com e sem arma) mas so
+  a motosserra usava. O mod adiciona as transicoes em tempo real, sem sobrescrever nenhum
+  arquivo do vanilla. Corrida e sprint ja tinham os delas. Nao vale mancando.
+- Idles de estado (clipes do proprio jogo): treme de frio, boceja cansado, mao na barriga
+  com fome ou doente, enxuga a cabeca e a roupa molhado. Estressado/em panico olha mais em
+  volta e roi unha; entediado muda o peso e se espreguica. Nunca com arma pesada.
+- Opcoes novas: Motion > "Walk start and stop steps" e "Head looks at threats";
+  Idles > "Show how you feel". Tudo ligado por padrao.
+- Com o lean desligado, a postura de carga e a cabeca agora funcionam mesmo assim.
+- O jar mudou: o ZombieBuddy vai pedir aprovacao de novo. Clique em permitir.
+
+v0.5.1 - CONSERTO: O MOD NAO FAZIA NADA NA 0.5.0
+- O ZombieBuddy so aplica patches cuja classe esta EXATAMENTE no pacote do mod
+  (kinetic). Na 0.5.0 eles estavam em kinetic.turn/idle/wall e foram ignorados
+  ("no patches in package kinetic" no console). Agora estao em kinetic.
+- O build roda o proprio coletor de patches do ZombieBuddy no jar (7 de 7).
+- O jar mudou: o ZombieBuddy vai pedir aprovacao de novo. Clique em permitir.
+
+v0.5.0 - OS 3 MODS VIRARAM UM
+- KINETIC - Motion 0.4.1, KINETIC - Idles 0.3.0 e KINETIC - Wall Contact 0.1.3 agora
+  sao um mod so: KINETIC_RealMotion (um .jar, pacote Java "kinetic").
+- Codigo, animacoes e opcoes identicos aos tres mods; nada de comportamento mudou.
+- As opcoes continuam com as mesmas chaves (valores salvos preservados); so os titulos
+  das paginas viraram "KINETIC Real Motion - Motion / Idles / Wall Contact".
+- NAO ative junto com os mods antigos (KINETIC_Orientation, KINETIC_Idles,
+  KINETIC_WallContact): os patches seriam aplicados duas vezes.
+
+TECLAS
+Nenhuma. Tudo fica em Opcoes > Mods.
+
+DESENVOLVIMENTO (fora do Contents) = fontes, testes e ferramentas (build.py roda tudo).
