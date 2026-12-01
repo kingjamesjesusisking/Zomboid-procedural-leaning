@@ -67,6 +67,9 @@ description=
 description=[h2]Reporting a Bug[/h2]
 description=Report bugs on the [url=https://discord.gg/RMstmWzFZE]Discord server[/url] with your game version and mod list.
 description=
+description=[h2]Source Code[/h2]
+description=The full mod, including the Java source, tests and build tools, is on [url=https://github.com/kingjamesjesusisking/Zomboid-procedural-leaning]GitHub[/url].
+description=
 description=[h2]AI Assistance Disclaimer[/h2]
 description=Developed with the [b]assistance[/b] of Claude AI for coding. Creative direction, design and testing by me.
 description=
