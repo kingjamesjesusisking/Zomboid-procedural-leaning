@@ -41,7 +41,7 @@ public final class Npc {
         { "kinetic.turn.Main", "posture", "look", "lookBuf", "lookSeen", "lookQuiet", "lookWhy", "nearestZombie", "player",
             "lean", "leanPlayer", "leanReason", "lead", "bodyTurning", "lastBodyAngle", "bodyRate", "recGap", "recState",
             "recTurnAround", "recValid", "motionDt", "twistGuard", "guardEligible", "leanNeutral", "savedTarget",
-            "guardedTarget", "targetGuarded", "inertiaAllow", "inertiaSettle", "turnFade" },
+            "guardedTarget", "targetGuarded", "inertiaAllow", "inertiaSettle", "turnFade", "reverseFade" },
         { "kinetic.turn.LeanApply", "bound", "rejected", "leanIdx", "leadIdx", "lThigh", "rThigh", "lFoot", "lToe", "head",
             "pelvis", "spine1", "lArm", "rArm", "inertiaMask", "src", "out", "sign", "bodyInfoAt", "status", "inertia", "geom",
             "postureIdx", "postureGuard", "postureMat", "lastHipYaw" },

@@ -19,7 +19,7 @@ import zombie.scripting.objects.MoodleType;
 /** Engine adapter for IdleDirector. Plays idles through the vanilla "ext" state (Ext + EventDoExt). */
 public final class Main {
     public static volatile boolean enabled = true, failed;
-    public static final String VERSION = "0.8.2";
+    public static final String VERSION = "0.8.3";
     public static final IdleDirector director = new IdleDirector(System.nanoTime());
     public static final StateReactions reactions = new StateReactions(System.nanoTime() ^ 0x5eed);
     private static final StateReactions.In rin = new StateReactions.In();

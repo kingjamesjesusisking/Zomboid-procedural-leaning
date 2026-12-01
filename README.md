@@ -1,4 +1,4 @@
-# KINETIC Real Motion 0.8.2
+# KINETIC Real Motion 0.8.3
 
 A visual animation mod for Project Zomboid Build 42. It changes how the player character moves and stands: the body leans into curves and braking, the upper body leads turns, the head follows threats, a heavy load bends the torso, and idle animations play when the character stands still. It does not change gameplay, speed, combat or saves.
 

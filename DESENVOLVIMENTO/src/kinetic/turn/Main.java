@@ -5,7 +5,7 @@ import zombie.GameTime;
 import zombie.characters.*;
 import zombie.network.*;
 public final class Main {
- public static final String VERSION="0.8.2";
+ public static final String VERSION="0.8.3";
  // ---- load posture (v0.4.0) ----
  public static Posture posture=new Posture(); // v0.8.0: per character (Npc swaps it)
  // ---- head look (v0.6.0) ----
@@ -46,6 +46,12 @@ public final class Main {
  // place off): load posture + head look keep bending during a native turn, where the skeleton spins inside model space.
  // They fade out during any turn and back in after it. 1 = full, 0 = off.
  public static double turnFade=1;
+ // v0.8.3 (Steam, homiemane: "folds into themselves when you do a 180", isometric only): a moving 180 (W -> S) plays
+ // turn_*_180, which spins the skeleton inside model space; lean, lead and the body tilt bent along the locked frame,
+ // so "forward" became backward / sideways mid-turn. They fade out on a REVERSAL only (180 clip, or the target over
+ // REVERSAL_GAP away) and come back after it; ordinary curves and 8-way snaps keep their lean.
+ public static double reverseFade=1;
+ static final double REVERSAL_GAP=Math.toRadians(100);
  static final double TURN_FADE_OUT=0.10,TURN_FADE_IN=0.40;
  private static float savedTarget,guardedTarget;
  private static boolean targetGuarded,twistFieldsTried;
@@ -195,6 +201,7 @@ public final class Main {
   // turn and for a short calm after it, then looks again from the new facing.
   if(bodyTurning||turningAround)lookQuiet=LOOK_QUIET;else if(dt>0&&dt<=0.25)lookQuiet=Math.max(0,lookQuiet-dt);
   turnFade=nextTurnFade(turnFade,bodyTurning||turningAround,dt);
+  reverseFade=nextTurnFade(reverseFade,isReversal(turningAround,state,gap),dt);
   try{updateLook(p,dt,blocked!=null?blocked:lookQuiet>0?"turning":null,attacking,state);}catch(Throwable e){HeadLook.enabled=false;look.reset();System.out.println("[KINETIC] head look disabled: "+e);e.printStackTrace();}
   // v0.6.0: the body frame (LeanApply.geom) is measured on a neutral standing pose. With the lean
   // off, the posture and the head look still need it, so "neutral" no longer depends on the lean.
@@ -233,6 +240,10 @@ public final class Main {
  }
  public static String blackboxInfo(){return String.format(Locale.ROOT,"CAIXA-PRETA | tronco x quadril: anim %+.0f deg, final %+.0f deg | turning %s | ultimo arquivo: %s",Blackbox.torsoSrc,Blackbox.torsoOut,bodyTurning?"SIM":"nao",Blackbox.last.isEmpty()?"-":Blackbox.last);}
  public static String dumpBlackbox(){String f=Blackbox.dumpNow();return f!=null?f:Blackbox.last;}
+/** v0.8.3: pure: a reversal = a native 180 turn, or the body target more than REVERSAL_GAP away. */
+ public static boolean isReversal(boolean turningAround,String state,double gap){
+  return turningAround||(state!=null&&state.contains("180"))||(Double.isFinite(gap)&&Math.abs(gap)>REVERSAL_GAP);
+ }
  /** v0.8.2: pure: the posture / look weight eases to 0 within TURN_FADE_OUT s of a turn starting, back in TURN_FADE_IN s. */
  public static double nextTurnFade(double fade,boolean turning,double dt){
   if(!(dt>0)||dt>0.25)return turning?0:fade;

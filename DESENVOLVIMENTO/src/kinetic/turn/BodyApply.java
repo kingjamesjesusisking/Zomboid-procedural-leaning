@@ -34,7 +34,8 @@ public final class BodyApply {
         System.arraycopy(frame.r,0,tilt.r,0,3);
         System.arraycopy(frame.f,0,tilt.f,0,3);
         // Existing spring contributes a little bank in curves; combined limit comes from the existing strength selector.
-        if(!tilt.tilt(Main.lean.bodyRoll+Main.lean.roll*0.12,Main.lean.bodyPitch)) return;
+        double rf=Main.reverseFade; // v0.8.3: no body tilt during a reversal (see Main)
+        if(!tilt.tilt((Main.lean.bodyRoll+Main.lean.roll*0.12)*rf,Main.lean.bodyPitch*rf)) return;
         double angle=Math.min(Lean.bodyMaxAngle(),tilt.angle);
         if(angle<1e-5) return;
         for(int s=0;s<2;s++) {

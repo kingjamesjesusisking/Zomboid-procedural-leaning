@@ -178,9 +178,11 @@ public final class LeanApply {
             status = "ready | standing: motion layers off";
             return;
         }
-        double d = Main.lean.roll;
-        double d2 = Main.lean.pitch;
-        double d3 = Main.lead.yaw;
+        // v0.8.3: lean and lead fade out during a reversal (Main.reverseFade), see Main
+        double rf = Main.reverseFade;
+        double d = Main.lean.roll * rf;
+        double d2 = Main.lean.pitch * rf;
+        double d3 = Main.lead.yaw * rf;
         boolean bl5 = bl3 && (Math.abs(d) > 1.0E-4 || Math.abs(d2) > 1.0E-4);
         boolean bl6 = bl4 = bl2 && Math.abs(d3) > 1.0E-4;
         if (!bl5 && !bl4 && Math.hypot(Main.lean.bodyRoll, Main.lean.bodyPitch) < 1e-5 && sign != 0) {
