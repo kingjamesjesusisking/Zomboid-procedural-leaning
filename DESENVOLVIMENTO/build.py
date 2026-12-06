@@ -9,7 +9,7 @@ javac = str(Path(home, "bin", "javac")) if home else "javac"
 java = str(Path(home, "bin", "java")) if home else "java"
 pz = str(Path(os.environ["PZ_JAR"]).resolve()); zb = str(Path(os.environ["ZB_JAR"]).resolve())
 cp = os.pathsep.join([pz, zb])
-VERSION = "0.8.3"
+VERSION = "0.8.6"
 mod = root.parent / "Contents/mods/KINETIC_RealMotion"
 subprocess.run([sys.executable, "-I", str(root / "tools/check_nodes.py"), str(mod / "42/media/AnimSets/player/ext")], check=True)
 # Clip quality: feet planted, no pose pop entering/leaving, right clip per weapon (reads the game's own .x files).

@@ -5,14 +5,14 @@ import kinetic.idle.StateReactions;
 import kinetic.idle.StateReactions.Action;
 import kinetic.idle.StateReactions.Wound;
 
-/** v0.2.0 state reactions: hands on knees after running, holding wounds. */
+/** State reactions: hands on knees when exhausted (endurance moodle 3+, v0.8.6), holding wounds. */
 public class ReactionTest {
     static int checks;
     static void check(boolean ok, String what) { checks++; if (!ok) throw new AssertionError(what); }
 
     static StateReactions.In idle(double dt) {
         StateReactions.In in = new StateReactions.In();
-        in.dt = dt; in.idleOk = true; in.leftFree = in.rightFree = true; in.endurance = 0.9;
+        in.dt = dt; in.idleOk = true; in.leftFree = in.rightFree = true; in.endurance = 0.9; in.exhaustion = 3;
         return in;
     }
 
@@ -54,11 +54,31 @@ public class ReactionTest {
             double hold = (first(s, Action.END_RECOVER) - first(s, Action.PLAY_RECOVER)) * dt;
             check(hold >= StateReactions.holdMin - 2 * dt && hold <= StateReactions.holdMax + 2 * dt, "hold 2-6 s @" + fps + ": " + hold);
             check(Math.abs(hold - r.lastHold) < 2.5 * dt, "ends when the hold time is over");
-            // 2) Sprint counts double: 3 s of sprint is enough, 3 s of jogging is not.
-            check(count(runThenStand(new StateReactions(2), fps, 3, true, 5, 0.9, null), Action.PLAY_RECOVER) == 1, "3 s sprint -> recovery @" + fps);
-            check(count(runThenStand(new StateReactions(3), fps, 3, false, 5, 0.9, null), Action.PLAY_RECOVER) == 0, "3 s jog -> nothing @" + fps);
-            // 3) Low endurance lowers the bar.
-            check(count(runThenStand(new StateReactions(4), fps, 2.5, false, 5, 0.5, null), Action.PLAY_RECOVER) == 1, "tired + short run -> recovery @" + fps);
+            // 2) v0.8.6: only the endurance moodle decides. Level 0-2 never, however long the run; 3 and 4 always.
+            for (int lv = 0; lv <= 2; lv++) {
+                final int L = lv;
+                check(count(runThenStand(new StateReactions(2), fps, 20, true, 5, 0.3, in -> in.exhaustion = L), Action.PLAY_RECOVER) == 0, "moodle " + lv + ": no knees @" + fps);
+            }
+            check(count(runThenStand(new StateReactions(3), fps, 1, false, 5, 0.3, in -> in.exhaustion = 4), Action.PLAY_RECOVER) == 1, "Exhausted (4): knees @" + fps);
+            // 3) Exhausted, walking then stopping counts too (at level 3 the player can barely run).
+            StateReactions w3 = new StateReactions(4); int wp = 0;
+            for (int i = 0; i < 8 * fps; i++) {
+                double t = i * dt; StateReactions.In in = idle(dt);
+                in.moving = t < 3; in.idleOk = !in.moving && wp == 0;
+                if (w3.update(in) == Action.PLAY_RECOVER) wp++;
+            }
+            check(wp == 1, "exhausted walk then stop -> knees @" + fps);
+            // 3b) Cooldown: stop, step, stop does not repeat it; after 20 s it may again.
+            StateReactions cd = new StateReactions(17); int cp = 0; boolean ext = false;
+            for (int i = 0; i < 40 * fps; i++) {
+                double t = i * dt; StateReactions.In in = idle(dt);
+                in.moving = t < 2 || (t > 9 && t < 10) || (t > 26 && t < 27); in.running = in.moving;
+                in.inExt = ext; in.idleOk = !in.moving && !ext;
+                Action x = cd.update(in);
+                if (x == Action.PLAY_RECOVER) { cp++; ext = true; }
+                if (x == Action.END_RECOVER || in.moving) ext = false;
+            }
+            check(cp == 2, "cooldown: knees at 2 s and 27 s, not at 10 s @" + fps + " (" + cp + ")");
             // 4) More tired = longer hold.
             StateReactions a = new StateReactions(5), b = new StateReactions(5);
             runThenStand(a, fps, 6, false, 8, 0.95, null); runThenStand(b, fps, 6, false, 8, 0.2, null);
@@ -87,11 +107,11 @@ public class ReactionTest {
                 if (t > 9.5) inExt = false;
             }
             check(count(s2, Action.PLAY_RECOVER) == 1 && !r.recovering, "interrupted by vanilla: cleared, played once @" + fps);
-            // 8) Walking after the run (not stopping) never triggers, and a late stop is forgotten.
+            // 8) Not exhausted: walking after the run (not stopping) never triggers, and a late stop is forgotten.
             r = new StateReactions(10);
             int plays = 0;
             for (int i = 0; i < 20 * fps; i++) {
-                double t = i * dt; StateReactions.In in = idle(dt);
+                double t = i * dt; StateReactions.In in = idle(dt); in.exhaustion = 2;
                 in.moving = t < 16; in.running = t < 6; in.idleOk = !in.moving;
                 if (r.update(in) == Action.PLAY_RECOVER) plays++;
             }
@@ -157,13 +177,13 @@ public class ReactionTest {
             StateReactions.In in = idle(rnd.nextDouble() < 0.01 ? (rnd.nextBoolean() ? 0 : 2) : 1.0 / (20 + rnd.nextInt(125)));
             in.moving = rnd.nextDouble() < 0.4; in.running = rnd.nextBoolean(); in.sprinting = rnd.nextDouble() < 0.2;
             in.idleOk = rnd.nextBoolean(); in.inExt = rnd.nextBoolean(); in.danger = rnd.nextDouble() < 0.05;
-            in.endurance = rnd.nextDouble(); in.twoHanded = rnd.nextDouble() < 0.2;
+            in.endurance = rnd.nextDouble(); in.exhaustion = rnd.nextInt(5); in.twoHanded = rnd.nextDouble() < 0.2;
             in.leftFree = rnd.nextBoolean(); in.rightFree = rnd.nextBoolean();
             in.wounds = rnd.nextBoolean() ? List.of(new Wound("Foot_R", rnd.nextDouble() * 50)) : null;
             r.update(in);
             check(r.holdLeft <= StateReactions.holdMax + 1e-9 && r.exertion >= 0 && r.exertion <= 60, "state bounded");
         }
-        System.out.println("PASS " + checks + " reaction checks: hands on knees (run/sprint/endurance thresholds, hold 2-6 s, danger,"
+        System.out.println("PASS " + checks + " reaction checks: hands on knees (endurance moodle 3+ only, cooldown, hold 2-6 s, danger,"
                 + " vanilla interrupt, walked off, 2H), wound grabs (worst first, grabbing hand free, timing, alternation, option), mapping, fuzz");
     }
 }

@@ -19,7 +19,7 @@ import zombie.scripting.objects.MoodleType;
 /** Engine adapter for IdleDirector. Plays idles through the vanilla "ext" state (Ext + EventDoExt). */
 public final class Main {
     public static volatile boolean enabled = true, failed;
-    public static final String VERSION = "0.8.3";
+    public static final String VERSION = "0.8.6";
     public static final IdleDirector director = new IdleDirector(System.nanoTime());
     public static final StateReactions reactions = new StateReactions(System.nanoTime() ^ 0x5eed);
     private static final StateReactions.In rin = new StateReactions.In();
@@ -31,7 +31,7 @@ public final class Main {
 
     public static void main(String[] args) {
         Exposer.exposeClass(Main.class, "KineticIdles");
-        System.out.println("[KINETIC IDLE] " + VERSION + " - idle director (" + IdleDirector.CATALOG.length + " idles, state idles: cold/tired/hungry/sick/wet) + hands on knees after running + holding wounds");
+        System.out.println("[KINETIC IDLE] " + VERSION + " - idle director (" + IdleDirector.CATALOG.length + " idles, state idles: cold/tired/hungry/sick/wet) + hands on knees when exhausted (endurance moodle 3+) + holding wounds");
     }
 
     public static boolean toggle() { enabled = !enabled; director.interrupt(); return enabled; }
@@ -107,6 +107,7 @@ public final class Main {
         rin.inExt = "ext".equals(state);
         rin.danger = p.getStats().numVisibleZombies > 0 || p.getStats().numChasingZombies > 0;
         rin.endurance = p.getStats().get(CharacterStat.ENDURANCE);
+        rin.exhaustion = p.getMoodles().getMoodleLevel(MoodleType.ENDURANCE);
         InventoryItem r = p.getPrimaryHandItem(), l = p.getSecondaryHandItem();
         rin.rightFree = r == null;
         rin.leftFree = l == null;

@@ -84,8 +84,8 @@ def main(vanilla_ext: Path, out_root: Path):
 	<m_Name>{KNEES[0]}</m_Name>
 	<m_AnimName>{KNEES[1]}</m_AnimName>
 	<m_Looped>true</m_Looped>
-	<m_BlendTime>0.50</m_BlendTime>
-	<m_BlendOutTime>0.60</m_BlendOutTime>
+	<m_BlendTime>0.70</m_BlendTime>
+	<m_BlendOutTime>0.85</m_BlendOutTime>
 	<m_Conditions x_name="{EXT_X}">
 		<m_Value>{KNEES[0]}</m_Value>
 	</m_Conditions>

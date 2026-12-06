@@ -42,6 +42,7 @@ description=[tr][td]Very tired[/td][td]Yawning (not triggered by short jogs).[/t
 description=[tr][td]Hungry[/td][td]Hand on the belly.[/td][/tr]
 description=[tr][td]Soaked[/td][td]Drying off the head and clothes.[/td][/tr]
 description=[tr][td]Stressed[/td][td]More nervous glances and nail biting.[/td][/tr]
+description=[tr][td]Exhausted (Excessive Exertion or worse)[/td][td]Hands on the knees to catch breath after stopping, for 2 to 6 seconds, at most once every 20 seconds.[/td][/tr]
 description=[tr][td]Injured[/td][td]Free hand on the wounded spot.[/td][/tr]
 description=[tr][td]Next to a wall[/td][td]Free hand rests on the wall and slides along it while walking.[/td][/tr]
 description=[/table]

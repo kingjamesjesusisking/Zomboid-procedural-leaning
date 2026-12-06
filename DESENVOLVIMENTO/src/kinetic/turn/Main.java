@@ -5,7 +5,7 @@ import zombie.GameTime;
 import zombie.characters.*;
 import zombie.network.*;
 public final class Main {
- public static final String VERSION="0.8.3";
+ public static final String VERSION="0.8.6";
  // ---- load posture (v0.4.0) ----
  public static Posture posture=new Posture(); // v0.8.0: per character (Npc swaps it)
  // ---- head look (v0.6.0) ----

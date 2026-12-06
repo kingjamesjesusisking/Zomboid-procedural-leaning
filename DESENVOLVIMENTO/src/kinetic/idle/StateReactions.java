@@ -6,9 +6,11 @@ import java.util.Random;
 /**
  * v0.2.0 state reactions (pure logic, unit-tested; Main feeds it from the engine).
  *
- * 1) RECOVER - after running/sprinting a while, the first seconds standing still: hands on
- *    the knees (vanilla Bob_EmoteBentDouble, our looped node KIN_HandsOnKnees), held 2-6 s
- *    depending on how hard the run was, then back to idle (Main reports ExtFinishing).
+ * 1) RECOVER - stopping while the endurance moodle is at level 3 or worse (Excessive Exertion /
+ *    Exhausted): hands on the knees (vanilla Bob_EmoteBentDouble, our looped node
+ *    KIN_HandsOnKnees), held 2-6 s (longer the lower the endurance), then back to idle (Main
+ *    reports ExtFinishing). v0.8.6: the moodle level is the only trigger (was: seconds of running);
+ *    at most one every recoverCooldown seconds.
  * 2) WOUND   - standing still with an injury: the free hand holds the hurt spot, using the
  *    vanilla pain fidgets (ext PainArmR, PainLegL, ...). Only when the hand that grabs is
  *    empty. Repeats every 15-35 s while the injury lasts.
@@ -19,10 +21,12 @@ public final class StateReactions {
     public static boolean recoverEnabled = true, woundEnabled = true;
 
     // ---- tuning (real seconds) ---------------------------------------------
-    /** Exertion needed (s of running; sprint counts double). */
-    public static double exertionMin = 5.0;
-    /** Or less exertion when the endurance is already low. */
-    public static double exertionLow = 2.0, enduranceLow = 0.75;
+    /** Endurance moodle level needed (vanilla: 3 Excessive Exertion, 4 Exhausted). */
+    public static int exhaustionMin = 3;
+    /** Real seconds between two recoveries (stop, step, stop does not repeat it). */
+    public static double recoverCooldown = 20;
+    /** Hold length scale: seconds of running (sprint counts double) that give the longest hold. */
+    public static double exertionLow = 2.0;
     /** Window after stopping in which the recovery may start. */
     public static double stopMin = 0.25, stopMax = 2.5;
     public static double holdMin = 2.0, holdMax = 6.0;
@@ -40,6 +44,7 @@ public final class StateReactions {
         public boolean inExt;
         public boolean danger;
         public double endurance = 1;           // 0..1, 1 = rested
+        public int exhaustion;                 // endurance moodle level 0..4
         public boolean twoHanded;              // two-handed item / firearm in the hands
         public boolean leftFree, rightFree;
         public List<Wound> wounds;             // may be null
@@ -52,7 +57,7 @@ public final class StateReactions {
     }
 
     // ---- state -----------------------------------------------------------------
-    public double exertion, sinceStop = 99, holdLeft, recoverAge;
+    public double exertion, sinceStop = 99, holdLeft, recoverAge, sinceRecover = 99;
     public boolean recovering;
     private double woundIdle, woundDue = Double.NaN;
     private boolean headAlt, stomachAlt;
@@ -63,7 +68,7 @@ public final class StateReactions {
     public StateReactions(long seed) { rng = new Random(seed); }
 
     public void reset() {
-        exertion = 0; sinceStop = 99; holdLeft = 0; recovering = false; recoverAge = 0;
+        exertion = 0; sinceStop = 99; holdLeft = 0; recovering = false; recoverAge = 0; sinceRecover = 99;
         woundIdle = 0; woundDue = Double.NaN;
     }
 
@@ -72,10 +77,13 @@ public final class StateReactions {
         if (!(dt > 0) || dt > 1) return Action.NONE;
 
         // ---- exertion bookkeeping ----
+        sinceRecover = Math.min(sinceRecover + dt, 999);
         if (in.moving && (in.running || in.sprinting)) {
             exertion += dt * (in.sprinting ? 2 : 1);
             exertion = Math.min(exertion, 60);
             sinceStop = 0;
+        } else if (in.moving && in.exhaustion >= exhaustionMin) {
+            sinceStop = 0;                                              // exhausted: walking then stopping counts too
         } else {
             if (in.moving) exertion = Math.max(0, exertion - 0.3 * dt);   // walking it off
             sinceStop += dt;
@@ -96,13 +104,14 @@ public final class StateReactions {
         }
 
         // ---- start a recovery ----
-        boolean tired = exertion >= exertionMin || (exertion >= exertionLow && in.endurance < enduranceLow);
+        boolean tired = in.exhaustion >= exhaustionMin && sinceRecover >= recoverCooldown;
         if (recoverEnabled && in.idleOk && !in.twoHanded && tired && sinceStop >= stopMin && sinceStop <= stopMax) {
             double fatigue = Math.max(0, Math.min(1, 1 - in.endurance));
             double hold = holdMin + (holdMax - holdMin) * Math.max(fatigue * 1.6, Math.min(1, (exertion - exertionLow) / 25));
             holdLeft = lastHold = Math.max(holdMin, Math.min(holdMax, hold));
             recovering = true;
             recoverAge = 0;
+            sinceRecover = 0;
             exertion = 0;
             woundIdle = 0; woundDue = Double.NaN;                          // the wound waits its turn
             return Action.PLAY_RECOVER;

@@ -1,4 +1,4 @@
-# KINETIC Real Motion 0.8.5
+# KINETIC Real Motion 0.8.6
 
 A visual animation mod for Project Zomboid Build 42. It changes how the player character moves and stands: the body leans into curves and braking, the upper body leads turns, the head follows threats, a heavy load bends the torso, and idle animations play when the character stands still. It does not change gameplay, speed, combat or saves.
 
@@ -23,7 +23,7 @@ ZombieBuddy is the framework that loads the mod's Java part. On the first launch
 | Turning | The upper body leads a turn by up to 22 degrees. Standing still, the body turns on its feet to follow the camera after a small dead zone (option). |
 | Lean | The torso tilts with curves, acceleration and braking. |
 | Load posture | A heavy inventory bends the torso forward (up to 7 degrees). |
-| Idles | Fidgets, state idles (cold, tired, hungry, wet, sick), a hand on an injured body part. Never with zombies in sight. |
+| Idles | Fidgets, state idles (cold, tired, hungry, wet, sick), hands on knees after stopping when exhausted (endurance moodle 3 or worse), a hand on an injured body part. Never with zombies in sight. |
 | Wall contact | Next to a wall, a free hand rests on it and slides along while walking. |
 | NPC support | Other mods' human NPCs (IsoPlayer bodies within 25 tiles) get lean, head look and wall contact. |
 
