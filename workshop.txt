@@ -1,6 +1,6 @@
 version=1
 id=3842195043
-title=KINETIC - Dynamic leaning and physics
+title=KINETICS - Dynamic leaning and physics
 description=[h1]KINETIC - REAL MOTION[/h1]
 description=[b]Weight, momentum and body language for the player character.[/b]
 description=
@@ -42,7 +42,6 @@ description=[tr][td]Very tired[/td][td]Yawning (not triggered by short jogs).[/t
 description=[tr][td]Hungry[/td][td]Hand on the belly.[/td][/tr]
 description=[tr][td]Soaked[/td][td]Drying off the head and clothes.[/td][/tr]
 description=[tr][td]Stressed[/td][td]More nervous glances and nail biting.[/td][/tr]
-description=[tr][td]After a long run[/td][td]Hands on the knees to catch breath.[/td][/tr]
 description=[tr][td]Injured[/td][td]Free hand on the wounded spot.[/td][/tr]
 description=[tr][td]Next to a wall[/td][td]Free hand rests on the wall and slides along it while walking.[/td][/tr]
 description=[/table]

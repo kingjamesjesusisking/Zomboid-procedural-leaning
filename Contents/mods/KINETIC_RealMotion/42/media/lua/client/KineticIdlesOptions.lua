@@ -12,7 +12,8 @@ local function push()
     local f = FREQ[level - 1] or 2.0
     local ok, err = pcall(KineticIdles.configure, on, f)
     if not ok then print("[KINETIC IDLE] options error: " .. tostring(err)) end
-    ok, err = pcall(KineticIdles.configureReactions, on, on)
+    -- v0.8.5: hands on the knees after running is gone for good (always off); holding wounds follows the option.
+    ok, err = pcall(KineticIdles.configureReactions, false, on)
     if not ok then print("[KINETIC IDLE] options error: " .. tostring(err)) end
     ok, err = pcall(KineticIdles.configureStateIdles, on)
     if not ok then print("[KINETIC IDLE] options error: " .. tostring(err)) end

@@ -2,7 +2,7 @@
 -- Two settings only (one page for the whole mod; the Idles and Wall Contact pages are gone):
 --   Body motion     Off / Normal / Strong   (lean, transition smoothing, upper body leads turns, walk
 --                                            start/stop steps, load posture, head looks at threats)
---   Idle animations Off / Rare / Normal / Frequent (fidgets, hands on knees after running, holding
+--   Idle animations Off / Rare / Normal / Frequent (fidgets, holding
 --                                            injuries, moodle idles, hand on nearby walls)
 -- Defaults = what the mod did before: Normal (weak lean, light smoothing, everything on) and Frequent.
 --   Turn in place   on / off (standing still, the body turns to follow the camera; v0.6.3)
@@ -20,7 +20,7 @@ motion:addItem("Normal", true)
 motion:addItem("Strong", false)
 
 local idles = options:addComboBox("idles2", "Idle animations",
-    "Standing still: fidgets, hands on knees after a run, holding injuries, shivering / yawning by moodle, a hand on nearby walls. Never while zombies are in sight. Off = vanilla idle.")
+    "Standing still: fidgets, holding injuries, shivering / yawning by moodle, a hand on nearby walls. Never while zombies are in sight. Off = vanilla idle.")
 idles:addItem("Off", false)
 idles:addItem("Rare", false)
 idles:addItem("Normal", false)
